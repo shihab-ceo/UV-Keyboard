@@ -664,7 +664,7 @@ fun ThemesTabContent(themeManager: ThemeManager) {
                 it.isGradient || it.id in listOf("sunset_gradient", "deep_space_purple", "ocean_gradient", "forest_emerald")
             }
             "Neon" -> ThemeManager.PRESET_THEMES.filter {
-                it.id in listOf("high_contrast_dark", "neon_purple", "pastel_mint", "slate", "aqua_sky", "greenery")
+                it.id in listOf("uv_neon_glow", "high_contrast_dark", "neon_purple", "pastel_mint", "slate", "aqua_sky", "greenery")
             }
             else -> ThemeManager.PRESET_THEMES
         }
@@ -673,6 +673,11 @@ fun ThemesTabContent(themeManager: ThemeManager) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF09081B), Color(0xFF17102F), Color(0xFF080B18))
+                )
+            )
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
@@ -1018,17 +1023,20 @@ fun ThemeCard(
 ) {
     Card(
         modifier = Modifier
-            .width(136.dp)
-            .height(164.dp)
+            .width(148.dp)
+            .height(174.dp)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (theme.isGradient) Color(theme.gradientStartColor) else Color(theme.backgroundColor)
         ),
         border = if (isSelected) {
-            androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF58E4F1))
+            androidx.compose.foundation.BorderStroke(
+                2.dp,
+                Brush.linearGradient(listOf(Color(0xFFE879F9), Color(0xFF67E8F9)))
+            )
         } else {
-            androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF222B43))
+            androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF3B2C5F))
         }
     ) {
         Box(
@@ -1084,7 +1092,8 @@ fun ThemeCard(
                                 modifier = Modifier
                                     .size(24.dp)
                                     .clip(RoundedCornerShape(theme.keyCornerRadius.coerceIn(2f, 8f).dp))
-                                    .background(Color(theme.keyColor).copy(alpha = theme.keyBackgroundOpacity)),
+                                    .background(Color(theme.keyColor).copy(alpha = theme.keyBackgroundOpacity))
+                                    .border(1.dp, Color(theme.accentColor).copy(alpha = 0.32f), RoundedCornerShape(theme.keyCornerRadius.coerceIn(2f, 8f).dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(letter, color = Color(theme.textColor), fontSize = 10.sp)
@@ -1097,7 +1106,8 @@ fun ThemeCard(
                                 modifier = Modifier
                                     .size(24.dp)
                                     .clip(RoundedCornerShape(theme.keyCornerRadius.coerceIn(2f, 8f).dp))
-                                    .background(Color(theme.keyColor).copy(alpha = theme.keyBackgroundOpacity)),
+                                    .background(Color(theme.keyColor).copy(alpha = theme.keyBackgroundOpacity))
+                                    .border(1.dp, Color(theme.accentColor).copy(alpha = 0.32f), RoundedCornerShape(theme.keyCornerRadius.coerceIn(2f, 8f).dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(letter, color = Color(theme.textColor), fontSize = 10.sp)
@@ -1109,7 +1119,11 @@ fun ThemeCard(
                             .fillMaxWidth()
                             .height(18.dp)
                             .clip(RoundedCornerShape(theme.keyCornerRadius.coerceIn(2f, 6f).dp))
-                            .background(Color(theme.actionKeyColor)),
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(Color(theme.actionKeyColor), Color(theme.accentColor).copy(alpha = 0.86f))
+                                )
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
                         Text("UV", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
@@ -1950,5 +1964,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         }
     }
 }
+
 
 

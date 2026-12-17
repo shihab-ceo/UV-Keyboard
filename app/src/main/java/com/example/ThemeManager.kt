@@ -62,6 +62,24 @@ class ThemeManager(private val context: Context) {
         const val LAYOUT_ENGLISH = "ENGLISH"
 
         val PRESET_THEMES = listOf(
+            KeyboardTheme(
+                id = "uv_neon_glow",
+                name = "UV Neon Glow",
+                backgroundColor = Color.parseColor("#0B0820"),
+                keyColor = Color.parseColor("#1B1539"),
+                keyPressedColor = Color.parseColor("#382366"),
+                actionKeyColor = Color.parseColor("#6638C6"),
+                textColor = Color.parseColor("#F7F4FF"),
+                accentColor = Color.parseColor("#67E8F9"),
+                sublabelColor = Color.parseColor("#D8B4FE"),
+                isGradient = true,
+                gradientStartColor = Color.parseColor("#24104B"),
+                gradientEndColor = Color.parseColor("#081426"),
+                isDark = true,
+                keyCornerRadius = 18f,
+                keyBackgroundOpacity = 0.94f,
+                keyPressRippleColor = Color.parseColor("#4C2D7A")
+            ),
             // --- 1. CLASSIC THEMES ---
             KeyboardTheme(
                 id = "material_light",
@@ -538,3 +556,4 @@ class ThemeManager(private val context: Context) {
         return Color.argb(a, r, g, b)
     }
 }
+
